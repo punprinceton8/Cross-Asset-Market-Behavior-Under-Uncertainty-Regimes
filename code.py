@@ -20,8 +20,7 @@ def fetch_data(start='2010-01-01', end='2024-12-31'):
 
     df = pd.DataFrame()
 
-    # FIX 1: corrected indentation on for loop
-    # FIX 2: 'Adj Close' deprecated — use Close with auto_adjust=True
+   
     for ticker in tickers:
         data = yf.download(ticker, start=start, end=end,
                            progress=False, auto_adjust=True)['Close']
@@ -31,18 +30,18 @@ def fetch_data(start='2010-01-01', end='2024-12-31'):
                       progress=False, auto_adjust=True)['Close']
     df['VIX'] = vix
 
-    # FIX 3: corrected indentation on FRED calls
+
     us2y  = DataReader('DGS2',  'fred', start, end)
     us10y = DataReader('DGS10', 'fred', start, end)
 
     df['US2Y']  = us2y['DGS2']
     df['US10Y'] = us10y['DGS10']
 
-    # --- NEW: G10 FX vs USD -------------------------------------------
+  
     fx_tickers = {
         'EUR': 'EURUSD=X',
         'GBP': 'GBPUSD=X',
-        'JPY': 'JPY=X',     # quoted as USD/JPY — invert for USD strength
+        'JPY': 'JPY=X',     
         'AUD': 'AUDUSD=X',
     }
     for col, sym in fx_tickers.items():
@@ -232,7 +231,6 @@ def flight_to_safety(returns):
     print(grouped.round(3))
 
 # =========================================================
-# NEW: FX analysis section
 # =========================================================
 
 def fx_regime_analysis(returns):
